@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cricket Coaching</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        .header {
+            background: #222;
+            color: white;
+            padding: 15px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        .back-btn {
+            background: blue;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>🏏 Cricket Coaching Registration</h2>
+</div>
+
+<div class="container">
+    <h3>Join Coaching</h3>
+
+    <input type="text" id="name" placeholder="Enter Your Name">
+    <input type="number" id="age" placeholder="Enter Your Age">
+
+    <select id="batch">
+        <option value="">Select Batch</option>
+        <option value="Regular">Regular Batch</option>
+        <option value="Vacation">Vacation Batch</option>
+    </select>
+
+    <select id="timing">
+        <option value="">Preferred Timing</option>
+        <option>Morning</option>
+        <option>Evening</option>
+    </select>
+
+    <button onclick="registerCoaching()">Register</button>
+
+    <br>
+    <button class="back-btn" onclick="goHome()">Back to Home</button>
+</div>
+
+<script>
+function registerCoaching() {
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let batch = document.getElementById("batch").value;
+    let timing = document.getElementById("timing").value;
+
+    if(name === "" || age === "" || batch === "" || timing === "") {
+        alert("Please fill all details");
+        return;
+    }
+
+    let data = {
+        name, age, batch, timing
+    };
+
+    let registrations = JSON.parse(localStorage.getItem("coaching")) || [];
+    registrations.push(data);
+    localStorage.setItem("coaching", JSON.stringify(registrations));
+
+    alert("Registered Successfully for " + batch + " Batch!");
+}
+
+function goHome() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

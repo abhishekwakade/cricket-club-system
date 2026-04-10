@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ground Booking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background-color: green;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 26px;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            margin-top: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: green;
+        }
+
+        .btn {
+            background-color: orange;
+            color: white;
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: darkorange;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .contact {
+            margin-top: 30px;
+            background-color: #e6ffe6;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        🏟 Ground Booking
+    </div>
+
+    <div class="container">
+
+        <h2>Book Ground for Matches & Events</h2>
+
+        <!-- Calendar Section -->
+        <label><b>Select Booking Date:</b></label>
+        <br><br>
+
+        <input type="date" name="booking_date">
+
+        <br><br>
+
+        <!-- Time Selection -->
+        <label><b>Select Time Slot:</b></label>
+        <br><br>
+
+        <select>
+            <option>Morning (6 AM - 10 AM)</option>
+            <option>Afternoon (12 PM - 4 PM)</option>
+            <option>Evening (5 PM - 9 PM)</option>
+        </select>
+
+        <br><br>
+
+        <button class="btn">Book Now</button>
+
+        <!-- Price Table -->
+        <h2>Ground Booking Prices</h2>
+
+        <table>
+            <tr>
+                <th>Day</th>
+                <th>Price (₹)</th>
+            </tr>
+            <tr>
+                <td>Weekday (Mon–Fri)</td>
+                <td>₹800 per hour</td>
+            </tr>
+            <tr>
+                <td>Weekend (Sat–Sun)</td>
+                <td>₹1000 per hour</td>
+            </tr>
+            <tr>
+                <td>Full Day Event</td>
+                <td>₹6000</td>
+            </tr>
+        </table>
+
+        <!-- Contact Information -->
+        <div class="contact">
+
+            <h2>Contact Information</h2>
+
+            <p><b>Phone:</b> +91 98765 43210</p>
+            <p><b>Email:</b> bvpgroundbooking@gmail.com</p>
+
+            <h3>Address:</h3>
+            <p>
+                Bharati Sports Ground<br>
+                Bharati vidyapeeth university<br>
+                Dhankawadi, Pune, Maharashtra<br>
+                India
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

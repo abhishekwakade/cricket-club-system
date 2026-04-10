@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Club Membership</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        .header {
+            background: #222;
+            color: white;
+            padding: 15px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        .back-btn {
+            background: blue;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>👥 Cricket Club Membership</h2>
+</div>
+
+<div class="container">
+    <h3>Become a Member</h3>
+
+    <input type="text" id="name" placeholder="Enter Your Name">
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="number" id="age" placeholder="Enter Your Age">
+
+    <select id="plan">
+        <option value="">Select Membership Plan</option>
+        <option value="Monthly">Monthly Plan</option>
+        <option value="Yearly">Yearly Plan</option>
+    </select>
+
+    <button onclick="registerMember()">Register</button>
+
+    <br>
+    <button class="back-btn" onclick="goHome()">Back to Home</button>
+</div>
+
+<script>
+function registerMember() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let age = document.getElementById("age").value;
+    let plan = document.getElementById("plan").value;
+
+    if(name === "" || email === "" || age === "" || plan === "") {
+        alert("Please fill all details");
+        return;
+    }
+
+    let data = {
+        name, email, age, plan
+    };
+
+    let members = JSON.parse(localStorage.getItem("members")) || [];
+    members.push(data);
+    localStorage.setItem("members", JSON.stringify(members));
+
+    alert("Membership Registered Successfully!");
+}
+
+function goHome() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
